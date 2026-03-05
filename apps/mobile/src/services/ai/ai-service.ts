@@ -2,8 +2,7 @@
 // AI Service — LLM Router with config-driven model selection
 // ============================================================
 
-import { LLMProvider, LLMConfig, ChatMessage, DirectorDirective } from '@tinnitus-agent/shared';
-import { TINNI_SYSTEM_PROMPT, DIRECTOR_SYSTEM_PROMPT } from '@tinnitus-agent/shared/prompts/tinni';
+import { LLMProvider, LLMConfig, ChatMessage, DirectorDirective, TINNI_SYSTEM_PROMPT, DIRECTOR_SYSTEM_PROMPT } from '@tinnitus-agent/shared';
 
 interface AIServiceConfig {
     provider: LLMProvider;

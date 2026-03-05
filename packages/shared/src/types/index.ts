@@ -102,7 +102,7 @@ export interface ChatMessage {
 }
 
 export interface ChatAction {
-  type: 'therapy' | 'test' | 'breathing' | 'referral' | 'link';
+  type: 'therapy' | 'haptic' | 'test' | 'breathing' | 'referral' | 'link' | 'audiogram' | 'quiz' | 'checkin';
   label: string;
   payload: Record<string, any>;
 }

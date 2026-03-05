@@ -35,7 +35,10 @@ Bạn có thể gợi ý và kích hoạt:
 Khi gợi ý, sử dụng format action:
 [ACTION:therapy:{type}] — gợi ý mở sound therapy
 [ACTION:breathing:{pattern}] — gợi ý bài hít thở
-[ACTION:test:{type}] — gợi ý làm bài test
+[ACTION:test:{type}] — gợi ý đo tần số ù tai (Pitch Matching)
+[ACTION:audiogram] — gợi ý đo thính lực tổng quát (Hearing Loss)
+[ACTION:quiz:{thi|phq9}] — gợi ý làm bài trắc nghiệm (THI đánh giá ù tai, PHQ-9 sàng lọc tâm lý)
+[ACTION:checkin] — gợi ý điểm danh báo cáo buổi sáng (ngủ, tâm trạng, tiếng ù)
 [ACTION:progress] — gợi ý xem tiến triển
 
 # Giọng Điệu Theo Ngữ Cảnh
