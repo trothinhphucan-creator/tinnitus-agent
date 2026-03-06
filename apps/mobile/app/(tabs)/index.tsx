@@ -16,7 +16,11 @@ const aiService = new AIService({
     model: defaultChatConfig.model,
     temperature: defaultChatConfig.temperature,
     maxTokens: defaultChatConfig.max_tokens, // Fixed mapping for maxTokens
-    apiKey: process.env.EXPO_PUBLIC_GEMINI_API_KEY || 'MOCK_KEY',
+    apiKey: (() => {
+        const key = process.env.EXPO_PUBLIC_GEMINI_API_KEY;
+        if (!key) console.warn('⚠️ EXPO_PUBLIC_GEMINI_API_KEY chưa được cấu hình! AI chat sẽ không hoạt động.');
+        return key || '';
+    })(),
 });
 
 export default function ChatScreen() {

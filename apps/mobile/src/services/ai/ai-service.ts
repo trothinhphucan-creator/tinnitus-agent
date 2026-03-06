@@ -78,10 +78,13 @@ async function callGemini(
     messages: ChatMessage[]
 ): Promise<string> {
     const response = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${config.model}:generateContent?key=${config.apiKey}`,
+        `https://generativelanguage.googleapis.com/v1beta/models/${config.model}:generateContent`,
         {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: {
+                'Content-Type': 'application/json',
+                'x-goog-api-key': config.apiKey,
+            },
             body: JSON.stringify({
                 system_instruction: { parts: [{ text: systemPrompt }] },
                 contents: messages.map(m => ({
@@ -95,6 +98,15 @@ async function callGemini(
             }),
         }
     );
+
+    if (!response.ok) {
+        const errorText = await response.text().catch(() => '');
+        console.error(`Gemini API error ${response.status}: ${errorText}`);
+        if (response.status === 429) {
+            return 'Tinni đang bận quá, bạn đợi chút rồi nhắn lại nhé! 💙';
+        }
+        return 'Xin lỗi, Tinni đang gặp sự cố kết nối. Hãy thử lại sau nhé.';
+    }
 
     const data = await response.json();
     return data.candidates?.[0]?.content?.parts?.[0]?.text || 'Xin lỗi, tôi gặp lỗi. Hãy thử lại nhé.';

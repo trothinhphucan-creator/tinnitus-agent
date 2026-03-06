@@ -13,8 +13,8 @@
       "backgroundColor": "#0F1419"
     },
     "ios": {
-      "supportsTablet": false,
-      "bundleIdentifier": "com.tinnitusagent.mobile"
+      "supportsTablet": true,
+      "bundleIdentifier": "com.tinnitus.agent"
     },
     "android": {
       "package": "com.tinnitusagent.mobile",

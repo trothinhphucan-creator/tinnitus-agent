@@ -8,6 +8,10 @@
     "packages/*"
   ],
   "scripts": {
+    "patch": "node scripts/patch-metro.js",
+    "start": "node scripts/patch-metro.js && npm start --workspace=apps/mobile -- --tunnel",
+    "start:local": "node scripts/patch-metro.js && npm start --workspace=apps/mobile",
+    "fresh": "rm -rf node_modules apps/*/node_modules && npm install --legacy-peer-deps && node scripts/patch-metro.js && npm start --workspace=apps/mobile -- --tunnel",
     "mobile": "npm run dev --workspace=apps/mobile",
     "admin": "npm run dev --workspace=apps/admin",
     "dev": "npm run mobile",
@@ -16,5 +20,10 @@
   },
   "engines": {
     "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "@expo/ngrok": "^4.1.3",
+    "@react-native/dev-middleware": "^0.84.1",
+    "ajv": "^8.18.0"
   }
 }

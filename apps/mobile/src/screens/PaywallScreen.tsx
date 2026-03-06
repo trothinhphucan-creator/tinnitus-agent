@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Platform } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Platform, Alert } from 'react-native';
 import { Check, Star, ShieldCheck, Zap, X } from 'lucide-react-native';
 import { COLORS } from '@tinnitus-agent/shared';
 
@@ -62,7 +62,14 @@ export function PaywallScreen({ onClose }: { onClose: () => void }) {
             {/* Footer fixed action */}
             <View style={styles.footer}>
                 <Text style={styles.policyText}>Huỷ bất cứ lúc nào. Xem Điều khoản và Quyền riêng tư.</Text>
-                <TouchableOpacity style={styles.primaryBtn}>
+                <TouchableOpacity
+                    style={styles.primaryBtn}
+                    onPress={() => Alert.alert(
+                        'Sắp ra mắt! 🚀',
+                        'Tính năng Premium đang được phát triển. Tinni sẽ thông báo cho bạn khi sẵn sàng nhé!',
+                        [{ text: 'OK', style: 'default' }]
+                    )}
+                >
                     <Text style={styles.primaryBtnText}>
                         Đăng ký ngay {selectedTier === 'yearly' ? 'Gói Năm' : 'Gói Tháng'}
                     </Text>

@@ -1,4 +1,6 @@
 import { create } from 'zustand';
+import { persist, createJSONStorage } from 'zustand/middleware';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { AudiogramDataPoint } from '@/components/hearing-test/AudiogramChart';
 
 interface HearingTestState {
@@ -24,43 +26,58 @@ interface HearingTestState {
     reset: () => void;
 }
 
-export const useHearingTestStore = create<HearingTestState>((set, get) => ({
-    currentFrequency: 4000, // Common starting tinnitus freq
-    currentVolume: 0.2, // Safe starting volume
-    testEar: 'both',
-    isPlaying: false,
+export const useHearingTestStore = create<HearingTestState>()(
+    persist(
+        (set, get) => ({
+            currentFrequency: 4000,
+            currentVolume: 0.2,
+            testEar: 'both',
+            isPlaying: false,
 
-    matchedFrequency: null,
-    matchedVolume: null,
-    latestLeftEarData: null,
-    latestRightEarData: null,
+            matchedFrequency: null,
+            matchedVolume: null,
+            latestLeftEarData: null,
+            latestRightEarData: null,
 
-    setFrequency: (freq) => set({ currentFrequency: Math.max(20, Math.min(20000, freq)) }),
-    setVolume: (vol) => set({ currentVolume: Math.max(0, Math.min(1, vol)) }),
-    setTestEar: (ear) => set({ testEar: ear }),
-    setIsPlaying: (playing) => set({ isPlaying: playing }),
+            setFrequency: (freq) => set({ currentFrequency: Math.max(20, Math.min(20000, freq)) }),
+            setVolume: (vol) => set({ currentVolume: Math.max(0, Math.min(1, vol)) }),
+            setTestEar: (ear) => set({ testEar: ear }),
+            setIsPlaying: (playing) => set({ isPlaying: playing }),
 
-    saveMatch: () => {
-        const { currentFrequency, currentVolume } = get();
-        set({
-            matchedFrequency: currentFrequency,
-            matchedVolume: currentVolume,
-            isPlaying: false, // auto stop tone
-        });
-    },
+            saveMatch: () => {
+                const { currentFrequency, currentVolume } = get();
+                set({
+                    matchedFrequency: currentFrequency,
+                    matchedVolume: currentVolume,
+                    isPlaying: false,
+                });
+            },
 
-    saveAudiogramData: (leftData, rightData) => {
-        set({
-            latestLeftEarData: leftData,
-            latestRightEarData: rightData
-        });
-    },
+            saveAudiogramData: (leftData, rightData) => {
+                set({
+                    latestLeftEarData: leftData,
+                    latestRightEarData: rightData
+                });
+            },
 
-    reset: () => set({
-        currentFrequency: 4000,
-        currentVolume: 0.2,
-        isPlaying: false,
-        matchedFrequency: null,
-        matchedVolume: null,
-    })
-}));
+            reset: () => set({
+                currentFrequency: 4000,
+                currentVolume: 0.2,
+                isPlaying: false,
+                matchedFrequency: null,
+                matchedVolume: null,
+            })
+        }),
+        {
+            name: 'hearing-test-store',
+            storage: createJSONStorage(() => AsyncStorage),
+            // Only persist audiogram results, not transient test state
+            partialize: (state) => ({
+                matchedFrequency: state.matchedFrequency,
+                matchedVolume: state.matchedVolume,
+                latestLeftEarData: state.latestLeftEarData,
+                latestRightEarData: state.latestRightEarData,
+            }),
+        }
+    )
+);

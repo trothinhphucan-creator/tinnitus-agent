@@ -3,6 +3,7 @@ import { StatusBar } from 'expo-status-bar';
 import { COLORS } from '@tinnitus-agent/shared';
 import { useAppStore } from '@/stores/useAppStore';
 import { useEffect } from 'react';
+import { ErrorBoundary } from '@/components/ErrorBoundary';
 
 export default function RootLayout() {
     const { hasCompletedOnboarding } = useAppStore();
@@ -20,15 +21,15 @@ export default function RootLayout() {
     }, [hasCompletedOnboarding, segments, router]);
 
     return (
-        <>
+        <ErrorBoundary>
             <StatusBar style="light" backgroundColor={COLORS.background} />
             <Stack screenOptions={{
-                headerShown: false, // Tabs layout manages its own header
+                headerShown: false,
                 contentStyle: { backgroundColor: COLORS.background },
             }}>
                 <Stack.Screen name="(tabs)" />
                 <Stack.Screen name="onboarding" options={{ presentation: 'fullScreenModal' }} />
             </Stack>
-        </>
+        </ErrorBoundary>
     );
 }
